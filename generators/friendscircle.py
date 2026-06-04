@@ -4,26 +4,25 @@ from style_analyzer import get_style
 
 
 def generate_friendscircle(project_info):
-    """生成朋友圈风格文案"""
     style = get_style('friendscircle')
     name = project_info['name']
     desc = project_info['description']
     features = project_info['features']
-
-    lines = []
     now = datetime.now()
 
-    # 日期和成果
-    week_desc = f'{now.year}年{now.month}月第{(now.day + now.replace(day=1).weekday()) // 7 + 1}周成果'
-    lines.append(week_desc)
+    # 计算周数
+    first_day = now.replace(day=1)
+    week = (now.day + first_day.weekday()) // 7 + 1
 
-    # 核心内容 - 一句话概括
+    lines = []
+    date_line = style['date_format'].format(year=now.year, month=now.month, week=week)
+    lines.append(date_line)
+
     if desc:
         lines.append(desc)
     elif features:
-        lines.append(f'完成{name}，主要功能：{features[0]}')
+        lines.append(f'完成{name}，{features[0]}')
 
-    # 补充亮点
     if len(features) > 1:
         lines.append(f'亮点：{"、".join(features[1:3])}')
 

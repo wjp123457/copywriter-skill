@@ -1,0 +1,2 @@
+python-docx>=0.8.11
+html2image>=2.3.6

@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf output/*)",
+      "Bash(python main.py \"E:/TRAE文档/已完成/19、小红书、闲鱼、朋友圈、github文案生成skill\" --auto)"
+    ]
+  },
+  "skills": {
+    "copywriter": {
+      "description": "项目文案生成 — 扫描项目文件，按平台风格生成 小红书/闲鱼/朋友圈/Github 文案 + 宣传图，并支持推送 GitHub",
+      "path": ".claude/skills/copywriter.md"
+    }
+  }
+}

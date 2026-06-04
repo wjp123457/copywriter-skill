@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scanner import scan_project
 from generators import generate_xiaohongshu, generate_xianyu, generate_friendscircle, generate_github, generate_html, generate_image_prompts
 from exporter import export_all
+from image_maker import make_promo_images
 
 
 def main():
@@ -85,6 +86,15 @@ def main():
             'image_prompts': '图片Prompt',
         }
         print(f'  {platform_names.get(platform, platform)}: {fpath}')
+
+    # 5.5 生成宣传图
+    img_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'output', '宣传图')
+    try:
+        imgs = make_promo_images(info, img_dir)
+        for i, img_path in enumerate(imgs, 1):
+            print(f'  宣传图{i}: {img_path}')
+    except Exception as e:
+        print(f'  宣传图生成失败（需安装 html2image: pip install html2image）: {e}')
 
     # 6. 预览
     if not auto_mode:
